@@ -61,7 +61,7 @@ const researchers = [
 
     His research focuses on Energy Return on Energy Invested (EROI), and the relationship between
     energy, agriculture and the wider economy. He holds
-    an MSc in Renewable Energy Systems and has published
+    a first-class honours MSc in Renewable Energy Systems and has published
     research on renewable energy modelling and the energy
     requirements of Irish agriculture.`,
   },
