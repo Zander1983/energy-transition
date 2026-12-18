@@ -52,7 +52,7 @@ const researchers = [
 },
   {
     name: "Mark Kelly",
-    role: "Data Scientist",
+    role: "Energy Transition Researcher",
     initials: "MK",
     image: "/mark.png",
     bio: `Mark is an energy transition researcher with a background in data
