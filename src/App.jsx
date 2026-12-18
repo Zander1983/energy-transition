@@ -38,7 +38,7 @@ export default function App() {
             className={page === "tracker" ? "selected" : ""}
             onClick={() => navigate("tracker")}
           >
-            Ireland's Energy Transition
+            Ireland's Energy Transition Tracker
           </button>
 
           <button
