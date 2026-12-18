@@ -55,14 +55,11 @@ const researchers = [
     role: "Data Scientist",
     initials: "MK",
     image: "/mark.png",
-    bio: `Mark is an energy transition researcher at the
-    Sustainable Development Research Institute, Technological
-    University of the Shannon. He has a background in data
-    science and software engineering, with over 15 years'
+    bio: `Mark is an energy transition researcher with a background in data
+    science and agriculture, and over 15 years'
     experience in the tech start-up sector.
 
-    His research focuses on Energy Return on Energy Invested (EROI) of energy systems, the feasibility
-    of the energy transition, and the relationship between
+    His research focuses on Energy Return on Energy Invested (EROI), and the relationship between
     energy, agriculture and the wider economy. He holds
     an MSc in Renewable Energy Systems and has published
     research on renewable energy modelling and the energy
