@@ -327,7 +327,7 @@ export default function EnergyTransitionTracker() {
     <div className="west-energy-page">
       <div className="west-energy-inner">
         <header className="west-energy-header">
-          <h1>Ireland's Energy Transition</h1>
+          <h1>Ireland's Energy Transition Tracker</h1>
           <p>Total and renewable {metric.toLowerCase()}, 2005–2025.</p>
         </header>
 
