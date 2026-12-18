@@ -14,6 +14,7 @@ const ENERGY_BALANCE_URL = "https://www.seai.ie/data-and-insights/seai-statistic
 const ELECTRICITY_URL = "https://www.seai.ie/data-and-insights/seai-statistics/electricity";
 const TRANSPORT_URL = "https://www.seai.ie/data-and-insights/seai-statistics/transport";
 const RENEWABLES_URL = "https://www.seai.ie/data-and-insights/seai-statistics/renewables";
+const SUMMARY_REPORT_URL = "https://www.seai.ie/sites/default/files/publications/Energy-in-Ireland-2026-Part-1.pdf#page=17";
 const REPORT_URL = "https://www.seai.ie/sites/default/files/publications/Energy-in-Ireland-2026-Part-3.pdf";
 
 const MTOE_TO_TWH = 11.63;
@@ -201,6 +202,21 @@ function calculateUsefulEnergy(d) {
 
 const usefulEnergyData = finalEnergyData.map(calculateUsefulEnergy);
 
+// 2025 actual wind and solar PV generation (TWh), SEAI Energy in Ireland
+// 2026 Part 1, Figure 3.5. Excludes solar thermal.
+const WIND_SOLAR_2025 = 12.03 + 1.64;
+
+// Allocate wind and solar electricity to the same useful-energy boundary
+// as all other electricity, including the same end-use and grid-loss assumptions.
+const latestFinal = finalEnergyData[finalEnergyData.length - 1];
+const grossElectricity2025 =
+  sum(electricityRows.find(row => row[0] === 2025).slice(1)) * KTOE_TO_TWH;
+const electricityUseful2025 =
+  (latestFinal.electricity - latestFinal.electricTransport) * EFF.electricityOther +
+  latestFinal.electricTransport * EFF.electricTransport;
+const WIND_SOLAR_USEFUL_2025 =
+  WIND_SOLAR_2025 / grossElectricity2025 * electricityUseful2025;
+
 function formatNumber(value, decimals = 1) {
   return Number(value).toLocaleString("en-IE", {
     minimumFractionDigits: decimals,
@@ -211,6 +227,7 @@ function formatNumber(value, decimals = 1) {
 const links = [
   ["SEAI source data", SEAI_DATA_URL],
   ["National Energy Balance", ENERGY_BALANCE_URL],
+  ["2025 renewable breakdown", SUMMARY_REPORT_URL],
   ["Electricity statistics", ELECTRICITY_URL],
   ["Transport statistics", TRANSPORT_URL],
   ["Renewables statistics", RENEWABLES_URL],
@@ -223,6 +240,8 @@ export default function EnergyTransitionTracker() {
   const metric = isPrimary ? "Primary Energy" : "Estimated Useful Energy";
   const energyData = isPrimary ? primaryEnergyData : usefulEnergyData;
   const latest = energyData[energyData.length - 1];
+  const windSolar = isPrimary ? WIND_SOLAR_2025 : WIND_SOLAR_USEFUL_2025;
+  const windSolarShare = 100 * windSolar / latest.total;
 
   const chartData = {
     labels: energyData.map(d => d.year),
@@ -326,42 +345,51 @@ export default function EnergyTransitionTracker() {
           ))}
         </div>
 
+        <div className="west-energy-summary">
+          <strong style={{ display: "block", fontSize: "clamp(20px, 3vw, 30px)" }}>
+            In {latest.year}, wind and solar PV {isPrimary ? "supplied" : "supplied an estimated"}{" "}
+            {formatNumber(windSolarShare)}% of Ireland's{" "}
+            {isPrimary ? "primary energy" : "useful energy"}.
+          </strong>
+          <p>
+           Including other renewable sources (hydro, biofuels etc), renewables accounted for {isPrimary ? "" : "an estimated "}{formatNumber(latest.share)}%.
+            However, only Wind and solar PV can be scaled substantially. 
+          </p>
+        </div>
+
         <div className="west-energy-chart">
           <Line data={chartData} options={chartOptions}/>
         </div>
 
-        <div className="west-energy-summary">
-          <strong>
-            In {latest.year}, {isPrimary ? "renewables supplied" : "renewables are estimated to have supplied"}{" "}
-            {formatNumber(latest.share)}% of Ireland's {isPrimary ? "primary energy" : "useful energy"}.
-          </strong>
-          <p>{formatNumber(latest.renewable)} TWh renewable out of {formatNumber(latest.total)} TWh total.</p>
-        </div>
-
         <div className="west-energy-notes">
-          {isPrimary ? (
-            <p>Renewable energy includes wind, solar, hydro, biomass, biofuels and renewable heat.
-              Figures use SEAI primary energy accounting. Historical fuel values are rounded.</p>
-          ) : (
-            <>
-              <p>Indicative WEST useful energy model, not an official SEAI statistic. Annual final
-                energy inputs are adjusted for assumed end-use efficiencies.</p>
-              <p>Assumptions: combustible transport 25%; electric transport 85%;
-                combustible heat-mode energy 85%; other electricity, ambient heat and
-                solar thermal energy 100%. The heat mode includes some off-road machinery.</p>
-              <p>Renewable electricity is allocated using the annual domestic generation mix and
-                positive net imports (no renewable credit for imports). Ambient heat is counted
-                once; heat-pump electricity is already in the electricity mode.</p>
-              <p>2005–2014 renewable heat inputs are reconstructed from published RES-H shares
-                and final-energy heat demand, so they are approximate. From 2015 onward the
-                physical heat quantities come from SEAI's annual report. All useful-energy
-                values remain model estimates; actual efficiencies differ by technology and year.</p>
-            </>
-          )}
-          <p className="west-energy-source">Sources: Sustainable Energy Authority of Ireland (SEAI).
-            Useful-energy estimates and assumptions: WEST.</p>
+          <p className="west-energy-source">
+            Source: SEAI. {isPrimary ? "Primary energy data." : "Useful energy: WEST model estimates, not official SEAI figures."}
+          </p>
+          <details>
+            <summary style={{ cursor: "pointer", fontWeight: 600 }}>Data and methodology</summary>
+            {isPrimary ? (
+              <p>Renewables include wind, solar, hydro, biomass, biofuels and renewable heat.
+                Historical primary energy inputs are rounded. The 2025 wind and solar figure
+                includes wind and solar PV only, not solar thermal.</p>
+            ) : (
+              <>
+                <p>Indicative model using annual final-energy inputs. Assumed efficiencies:
+                  combustible transport 25%; electric transport 85%; combustible heat-mode
+                  energy 85%; other electricity, ambient heat and solar thermal 100%.
+                  Heat mode also includes some off-road machinery.</p>
+                <p>Renewable electricity is allocated using the annual domestic generation mix
+                  and positive net imports (no renewable credit for imports). Wind and solar PV
+                  use the same allocation to delivered useful electricity. Heat-pump electricity
+                  and ambient heat are each counted once.</p>
+                <p>2005–2014 renewable heat inputs are reconstructed from RES-H shares and
+                  final heat demand; 2015–2025 heat quantities are taken from the SEAI report.
+                  Useful-energy figures remain estimates, since actual efficiencies vary by
+                  technology and year.</p>
+              </>
+            )}
+          </details>
           <div className="west-energy-links">
-            {(isPrimary ? links.slice(0,2) : links).map(([label,url]) => (
+            {(isPrimary ? links.slice(0,3) : links).map(([label,url]) => (
               <a key={url} href={url} target="_blank" rel="noopener noreferrer">{label} ↗</a>
             ))}
           </div>
