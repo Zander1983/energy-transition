@@ -66,7 +66,9 @@ const researchers = [
     where he was awarded the President's Award for Academia, an honours degree in Computer Science 
     from the University of Limerick, and a Green Cert in Agriculture from Teagasc. He has published
     research on renewable energy modelling and the energy
-    requirements of Irish agriculture.`,
+    requirements of Irish agriculture.
+    He also serves on the Board of Trustees of the Global Association for Transition Engineering (GATE).
+    `,
   },
 
   
