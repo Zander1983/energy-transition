@@ -67,11 +67,8 @@ export default function App() {
             <div className="west-accent-line" />
 
             <p>
-              WEST is an independent research group studying
-              Ireland's energy transition, using energy data
-              and system modelling to understand what's
-              achievable, what's working and where the
-              challenges lie.
+              WEST is an independent research group studying Ireland's energy transition. 
+              We accept no external funding, leaving us free to follow the evidence wherever it leads.
             </p>
 
             <div className="west-simple-actions">
