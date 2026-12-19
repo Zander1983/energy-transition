@@ -57,7 +57,8 @@ const researchers = [
     image: "/mark.png",
     bio: `Mark is an energy transition researcher with a background in data
     science and agriculture, and over 15 years'
-    experience in the tech start-up sector.
+    experience in the tech start-up sector, as well as 
+    extensive experience in beef, dairy and tillage farming across Ireland and Australia.
 
     His research focuses on Energy Return on Energy Invested (EROI), and the relationship between
     energy, agriculture and the wider economy. He holds
