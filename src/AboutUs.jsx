@@ -4,7 +4,7 @@ import "./AboutUs.css";
 const researchers = [
     {
   name: "Cian Murtagh, M.Eng., C.Eng.",
-  role: "Chartered Engineer | Lecturer",
+  role: "Chartered Engineer & Lecturer",
   initials: "CM",
   image: "/cian.png",
   bio: `Cian is a Chartered Engineer with over 18 years of experience
@@ -61,7 +61,9 @@ const researchers = [
 
     His research focuses on Energy Return on Energy Invested (EROI), and the relationship between
     energy, agriculture and the wider economy. He holds
-    a first-class honours MSc in Renewable Energy Systems and has published
+    a first-class honours MSc in Renewable Energy Systems from Dundalk Institue of Technology, 
+    where he as awarded the President's Award for Academia, an honours degree in Computer Science 
+    from the University of Limerick, and a Green Cert in Agriculture from Teagasc. He has published
     research on renewable energy modelling and the energy
     requirements of Irish agriculture.`,
   },
