@@ -60,10 +60,10 @@ const researchers = [
     experience in the tech start-up sector, as well as 
     extensive experience in beef, dairy and tillage farming across Ireland and Australia.
 
-    His research focuses on Energy Return on Energy Invested (EROI), and the relationship between
+    His research focuses on Energy Return on Energy Invested (EROI) and the relationship between
     energy, agriculture and the wider economy. He holds
-    a first-class honours MSc in Renewable Energy Systems from Dundalk Institue of Technology, 
-    where he as awarded the President's Award for Academia, an honours degree in Computer Science 
+    a first-class honours MSc in Renewable Energy Systems from Dundalk Institute of Technology, 
+    where he was awarded the President's Award for Academia, an honours degree in Computer Science 
     from the University of Limerick, and a Green Cert in Agriculture from Teagasc. He has published
     research on renewable energy modelling and the energy
     requirements of Irish agriculture.`,
